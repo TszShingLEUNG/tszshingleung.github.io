@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>日宅 — 個人網頁空間</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./shared/suite-tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script src="./i18n.js" defer></script>
+  <script src="./shared/app-switcher.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./">
+        <span class="brand-seal" aria-hidden="true">宅</span>
+        <span class="brand-text">
+          <span class="brand-name">日宅</span>
+          <span class="brand-sub" data-i18n="brandSubtitle">個人網頁空間</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button id="langToggleBtn" class="btn-icon btn-lang" type="button" aria-label="切換至英文">EN</button>
+        <button id="themeToggleBtn" class="btn-icon" type="button" aria-label="切換深色與淺色模式">◐</button>
+        <button id="workspaceAuthBtn" class="btn btn-secondary btn-workspace" type="button" data-i18n="navSignIn">個人工作台</button>
+        <div id="suiteSwitcher" data-suite-switcher data-current-app="hub" data-lang="zh-Hant"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow" data-i18n="heroEyebrow">PERSONAL WEB SUITE</span>
+      <h1>
+        <span data-i18n="heroTitleLead">把日常旅行、專注溫習與興趣情報，</span><br>
+        <span class="hero-accent" data-i18n="heroTitleAccent">收進同一個安靜空間。</span>
+      </h1>
+      <p class="hero-desc" data-i18n="heroDesc">
+        「日宅」是我的個人網頁專案合集。所有工具共享同一套設計底座與雲端帳戶，卻各自保留最貼合使用情境的視覺性格。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apps" data-i18n="heroExplore">瀏覽所有網站</a>
+        <a class="btn btn-secondary" href="https://github.com/TszShingLEUNG" target="_blank" rel="noopener noreferrer" data-i18n="heroGithub">GitHub 檔案庫</a>
+      </div>
+    </section>
+
+    <!-- Optional Signed-In Personal Workspace Strip -->
+    <section id="glancePanel" class="glance-panel" hidden aria-live="polite">
+      <div class="glance-head">
+        <div>
+          <span class="eyebrow" data-i18n="glanceEyebrow">TODAY AT A GLANCE</span>
+          <h2 data-i18n="glanceTitle">我的個人工作台</h2>
+          <p id="glanceMeta" class="glance-meta"></p>
+        </div>
+        <div class="glance-actions">
+          <button id="glanceRefreshBtn" class="btn btn-secondary" type="button" data-i18n="glanceRefresh">重新整理</button>
+          <button id="glanceSignOutBtn" class="btn btn-subtle" type="button" data-i18n="glanceSignOut">登出工作台</button>
+        </div>
+      </div>
+      <div id="glanceGrid" class="glance-grid"></div>
+      <p id="glanceNotice" class="glance-notice" hidden></p>
+    </section>
+
+    <!-- Dynamic Bento App Showcase -->
+    <section id="apps" aria-labelledby="appsHeading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="appsEyebrow">APPLICATIONS</span>
+          <h2 id="appsHeading" data-i18n="appsTitle">精選網站專案</h2>
+        </div>
+        <p class="section-meta" data-i18n="appsMeta">透過 shared/apps.json 動態驅動，隨時擴充新網站</p>
+      </div>
+      <div id="appsGrid" class="apps-grid"></div>
+    </section>
+
+    <!-- Suite Architecture Highlights -->
+    <section class="arch-section" aria-labelledby="archHeading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="archEyebrow">SUITE ARCHITECTURE</span>
+          <h2 id="archHeading" data-i18n="archTitle">同家族・各具性格的設計系統</h2>
+        </div>
+      </div>
+      <div class="arch-grid">
+        <article class="arch-card">
+          <span class="arch-num">01 / MANIFEST</span>
+          <h3 data-i18n="archCard1Title">單一清單・全站同步</h3>
+          <p data-i18n="archCard1Desc">所有網站透過同源 /shared/apps.json 共用導覽清單。新增下一個網站只需加一筆資料，主頁與各站切換器即時更新。</p>
+        </article>
+        <article class="arch-card">
+          <span class="arch-num">02 / SUPABASE</span>
+          <h3 data-i18n="archCard2Title">共用雲端・分層權限</h3>
+          <p data-i18n="archCard2Desc">eTravel、Study Flow 與未來動漫情報站共用同一 Supabase 專案，各站資料表與 RLS 權限彼此獨立、互不干擾。</p>
+        </article>
+        <article class="arch-card">
+          <span class="arch-num">03 / DESIGN.MD</span>
+          <h3 data-i18n="archCard3Title">對標 DESIGN.md 規範</h3>
+          <p data-i18n="archCard3Desc">每個網站根目錄皆配有專屬 DESIGN.md，共用字型、間距與無障礙標準，並為不同場景量身打造主題色。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerNote">日宅 · 託管於 GitHub Pages，所有設計規範與程式碼持續迭代中。</span>
+    <div class="footer-links">
+      <a href="/travel-planner/">eTravel</a>
+      <a href="/study-flow/">Study Flow</a>
+      <a href="https://github.com/TszShingLEUNG" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Optional Workspace Sign-in Dialog -->
+  <dialog id="loginDialog" class="hub-dialog">
+    <form id="loginForm" class="dialog-inner" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow" data-i18n="loginEyebrow">OPTIONAL WORKSPACE</span>
+          <h2 data-i18n="loginTitle">登入個人工作台</h2>
+        </div>
+        <button id="closeLoginBtn" class="btn-icon" type="button" aria-label="關閉視窗">×</button>
+      </div>
+      <p class="dialog-desc" data-i18n="loginDesc">
+        使用你的 eTravel / Study Flow 共用帳戶登入，在主頁快速瀏覽行程與溫習摘要。憑證僅存於此分頁（最長 4 小時）。
+      </p>
+      <p id="loginError" class="dialog-error" role="alert" hidden></p>
+      <div class="field">
+        <label for="hubEmail" data-i18n="loginEmail">電郵地址</label>
+        <input id="hubEmail" type="email" autocomplete="username" placeholder="name@example.com" required>
+      </div>
+      <div class="field">
+        <label for="hubPassword" data-i18n="loginPassword">密碼</label>
+        <input id="hubPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancelLoginBtn" class="btn btn-secondary" type="button" data-i18n="loginCancel">取消</button>
+        <button id="submitLoginBtn" class="btn btn-primary" type="submit" data-i18n="loginSubmit">登入並載入摘要</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

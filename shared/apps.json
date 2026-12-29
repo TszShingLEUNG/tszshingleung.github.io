@@ -1,0 +1,119 @@
+{
+  "brand": {
+    "name": "日宅",
+    "subtitle": {
+      "zh-Hant": "個人網頁空間",
+      "en": "Personal Web Suite"
+    },
+    "hubUrl": "/",
+    "githubProfile": "https://github.com/TszShingLEUNG"
+  },
+  "apps": [
+    {
+      "id": "etravel",
+      "name": {
+        "zh-Hant": "eTravel",
+        "en": "eTravel"
+      },
+      "category": {
+        "zh-Hant": "旅遊規劃",
+        "en": "Travel Planner"
+      },
+      "status": "live",
+      "url": "/travel-planner/",
+      "repoUrl": "https://github.com/TszShingLEUNG/travel-planner",
+      "accent": "#a56d4d",
+      "accentSoft": "#f5efe5",
+      "preview": "etravel",
+      "summary": {
+        "zh-Hant": "暖紙手帳風格的多人協作旅遊規劃器，整合互動路線地圖、多幣種開支記帳、AI 景點建議與截圖 OCR 匯入。",
+        "en": "A warm editorial collaborative travel planner with interactive route maps, multi-currency expense tracking, AI suggestions, and on-device screenshot OCR."
+      },
+      "highlights": {
+        "zh-Hant": [
+          "雲端多人協作與 7 天邀請連結",
+          "Leaflet 互動地圖與步行／駕車路線",
+          "多幣種記帳與 Excel (.xlsx) 匯出",
+          "8 國介面語言・AI 與截圖快速匯入"
+        ],
+        "en": [
+          "Shared cloud trips with 7-day invite links",
+          "Leaflet route map with walking & driving paths",
+          "Multi-currency expense ledger & Excel export",
+          "8 UI languages, AI suggestions & screenshot OCR"
+        ]
+      },
+      "stack": ["Supabase", "Leaflet", "OpenRouteService", "SheetJS", "OCR / AI"]
+    },
+    {
+      "id": "study-flow",
+      "name": {
+        "zh-Hant": "Study Flow",
+        "en": "Study Flow"
+      },
+      "category": {
+        "zh-Hant": "個人溫習",
+        "en": "Revision Space"
+      },
+      "status": "live",
+      "url": "/study-flow/",
+      "repoUrl": "https://github.com/TszShingLEUNG/study-flow",
+      "accent": "#5e6ad2",
+      "accentSoft": "#eef0ff",
+      "preview": "study-flow",
+      "summary": {
+        "zh-Hant": "手機優先的 AI 個人溫習工作空間，支援批量 PDF／圖片講義拆頁、英中雙語知識卡、間隔重複與四種題型 AI 評分。",
+        "en": "A mobile-first AI personal revision workspace featuring batch PDF/image analysis, bilingual study cards, spaced repetition, and AI-graded active recall."
+      },
+      "highlights": {
+        "zh-Hant": [
+          "批量上傳 PDF／圖片自動拆頁分析",
+          "英文筆記搭配中文核心解釋與版本紀錄",
+          "間隔重複抽認卡與香港時間每日溫習計畫",
+          "四種測驗題型與 AI 批改／即時提問"
+        ],
+        "en": [
+          "Batch PDF & image upload with AI page analysis",
+          "English notes paired with Chinese explanations",
+          "Spaced-repetition flashcards & daily HK study plan",
+          "4 practice question modes with AI grading & Q&A"
+        ]
+      },
+      "stack": ["Supabase", "PDF.js", "OpenRouter AI", "Spaced Repetition", "Dark Mode"]
+    },
+    {
+      "id": "anime-radar",
+      "name": {
+        "zh-Hant": "動漫周邊情報站",
+        "en": "Anime Merch Radar"
+      },
+      "category": {
+        "zh-Hant": "興趣情報",
+        "en": "Anime Intel"
+      },
+      "status": "coming_soon",
+      "url": "/anime-radar/",
+      "repoUrl": "",
+      "accent": "#e11d48",
+      "accentSoft": "#fff1f2",
+      "preview": "anime-radar",
+      "summary": {
+        "zh-Hant": "自動定時追蹤自選動漫周邊情報來源的個人雷達站，集中整理新品發售、預購截止日期、價錢與收藏清單。",
+        "en": "An automated personal radar tracking curated anime merchandise sources—organizing new drops, pre-order deadlines, pricing, and watchlists."
+      },
+      "highlights": {
+        "zh-Hant": [
+          "GitHub Actions 定時抓取自選情報源",
+          "圖片優先卡片牆：依作品／角色／類型篩選",
+          "預購截止倒數與個人收藏清單（共用 Supabase）"
+        ],
+        "en": [
+          "Scheduled GitHub Actions feeds from your chosen sources",
+          "Visual gallery filtered by IP, character & merch type",
+          "Pre-order deadline badges & personal watchlist via Supabase"
+        ]
+      },
+      "stack": ["GitHub Actions", "Scraper", "Supabase", "Gallery UI"]
+    }
+  ]
+}

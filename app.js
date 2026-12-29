@@ -8,8 +8,11 @@
   const LANG_KEY = 'nichitaku-lang';
   const THEME_KEY = 'nichitaku-theme';
   const LAST_EMAIL_KEY = 'nichitaku-last-email';
-  const AUTH_STORAGE_KEY = 'nichitaku-hub-auth';
-  const AUTH_EXPIRY_KEY = 'nichitaku-hub-auth-expiry';
+  // Share exact same sessionStorage keys as eTravel (Travel-Planner/account.js) for seamless SSO
+  const AUTH_STORAGE_KEY = window.HUB_CONFIG?.supabaseUrl
+    ? `sb-${new URL(window.HUB_CONFIG.supabaseUrl).hostname.split('.')[0]}-auth-token`
+    : 'nichitaku-hub-auth';
+  const AUTH_EXPIRY_KEY = `${AUTH_STORAGE_KEY}-etravel-expiry`;
   const SESSION_MS = 4 * 60 * 60 * 1000;
 
   const $ = (id) => document.getElementById(id);
@@ -276,11 +279,13 @@
     }
   }
 
-  /* Supabase 4-hour Tab Session Helper */
+  /* Supabase 4-hour Tab Session Helper (synced with eTravel account.js) */
   function createTabStorage() {
     try {
       sessionStorage.setItem('hub-storage-check', '1');
       sessionStorage.removeItem('hub-storage-check');
+      sessionStorage.removeItem('nichitaku-hub-auth');
+      sessionStorage.removeItem('nichitaku-hub-auth-expiry');
     } catch (_) {
       return null;
     }
@@ -297,16 +302,34 @@
         return sessionStorage.getItem(key);
       },
       setItem(key, value) {
-        sessionStorage.setItem(key, value);
-        if (key === AUTH_STORAGE_KEY && !sessionStorage.getItem(AUTH_EXPIRY_KEY)) {
-          sessionStorage.setItem(AUTH_EXPIRY_KEY, String(Date.now() + SESSION_MS));
+        if (key === AUTH_STORAGE_KEY) {
+          const exp = Number(sessionStorage.getItem(AUTH_EXPIRY_KEY));
+          if (!exp || exp <= Date.now()) {
+            sessionStorage.setItem(AUTH_EXPIRY_KEY, String(Date.now() + SESSION_MS));
+          }
         }
+        sessionStorage.setItem(key, value);
       },
       removeItem(key) {
         sessionStorage.removeItem(key);
         if (key === AUTH_STORAGE_KEY) sessionStorage.removeItem(AUTH_EXPIRY_KEY);
       }
     };
+  }
+
+  function syncSessionFromStorage() {
+    if (!sbClient) return;
+    sbClient.auth.getSession().then(({ data }) => {
+      const next = data?.session || null;
+      const changed = (next?.user?.id || null) !== (currentSession?.user?.id || null);
+      currentSession = next;
+      updateAuthButton();
+      if (currentSession && (changed || !summaryData)) loadSummary();
+      else if (!currentSession) {
+        summaryData = null;
+        renderGlance();
+      }
+    }).catch(() => {});
   }
 
   function initSupabase() {
@@ -317,6 +340,8 @@
       window.HUB_CONFIG.supabasePublishableKey,
       {
         auth: {
+          persistSession: true,
+          autoRefreshToken: true,
           storageKey: AUTH_STORAGE_KEY,
           storage: storage || undefined,
           detectSessionInUrl: false
@@ -324,13 +349,10 @@
       }
     );
 
-    sbClient.auth.getSession().then(({ data }) => {
-      if (data?.session) {
-        currentSession = data.session;
-        updateAuthButton();
-        loadSummary();
-      }
-    }).catch(() => {});
+    syncSessionFromStorage();
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) syncSessionFromStorage();
+    });
   }
 
   function hkTodayIso() {
@@ -559,8 +581,10 @@
       try {
         const email = $('hubEmail').value.trim();
         const password = $('hubPassword').value;
-        try { localStorage.setItem(LAST_EMAIL_KEY, email); } catch (_) {}
-        try { sessionStorage.setItem(AUTH_EXPIRY_KEY, String(Date.now() + SESSION_MS)); } catch (_) {}
+        try {
+          localStorage.setItem(LAST_EMAIL_KEY, email);
+          sessionStorage.removeItem(AUTH_EXPIRY_KEY);
+        } catch (_) {}
         const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
         currentSession = data.session;
